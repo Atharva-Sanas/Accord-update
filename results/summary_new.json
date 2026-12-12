@@ -1,0 +1,801 @@
+{
+  "system": "SafeBuild New (PAL-TF)",
+  "paper_doi": "10.1038/s41597-024-04320-x",
+  "backbone": "google/bert_uncased_L-4_H-512_A-8",
+  "device": "cpu",
+  "runtime_seconds": 14524.2,
+  "thresholds": {
+    "T_high": 0.85,
+    "T_low": 0.6
+  },
+  "ner": {
+    "model": {
+      "per_type": {
+        "object": {
+          "precision": 0.6648351648351648,
+          "recall": 0.7634069400630915,
+          "f1": 0.7107195301027901,
+          "support": 317
+        },
+        "property": {
+          "precision": 0.7380952380952381,
+          "recall": 0.6326530612244898,
+          "f1": 0.6813186813186813,
+          "support": 98
+        },
+        "quality": {
+          "precision": 0.5285285285285285,
+          "recall": 0.555205047318612,
+          "f1": 0.5415384615384615,
+          "support": 317
+        },
+        "value": {
+          "precision": 0.7674418604651163,
+          "recall": 0.6875,
+          "f1": 0.7252747252747254,
+          "support": 48
+        }
+      },
+      "micro": {
+        "precision": 0.6225728155339806,
+        "recall": 0.6576923076923077,
+        "f1": 0.6396508728179551,
+        "support": 780
+      },
+      "macro": {
+        "precision": 0.6747251979810119,
+        "recall": 0.6596912621515483,
+        "f1": 0.6647128495586646
+      }
+    },
+    "bootstrap": {
+      "micro_f1": {
+        "mean": 0.6407061991126249,
+        "ci95": [
+          0.5982226433651989,
+          0.6809590629951431
+        ]
+      },
+      "macro_f1": {
+        "mean": 0.6646327250099041,
+        "ci95": [
+          0.6096141800071725,
+          0.7161701729981175
+        ]
+      }
+    },
+    "type_accuracy": 0.8598108173659956,
+    "test_confidence_buckets": {
+      "High": 172,
+      "Medium": 1,
+      "Low": 0
+    },
+    "active_learning": [
+      {
+        "round": 0,
+        "train_size": 263,
+        "pool_size": 323,
+        "selected_for_expert": 100,
+        "confidence_buckets": {
+          "High": 272,
+          "Medium": 51,
+          "Low": 0
+        },
+        "mean_pool_confidence": 0.9046008769572704,
+        "val_f1": 0.5726643598615918,
+        "test_f1": 0.5605326876513318
+      },
+      {
+        "round": 1,
+        "train_size": 363,
+        "pool_size": 223,
+        "selected_for_expert": 100,
+        "confidence_buckets": {
+          "High": 220,
+          "Medium": 3,
+          "Low": 0
+        },
+        "mean_pool_confidence": 0.9514400894866396,
+        "val_f1": 0.5872042068361086,
+        "test_f1": 0.5780771586037967
+      },
+      {
+        "round": 2,
+        "train_size": 463,
+        "pool_size": 123,
+        "selected_for_expert": 100,
+        "confidence_buckets": {
+          "High": 123,
+          "Medium": 0,
+          "Low": 0
+        },
+        "mean_pool_confidence": 0.9722037092456973,
+        "val_f1": 0.629193109700816,
+        "test_f1": 0.6268093140339838
+      },
+      {
+        "round": 3,
+        "train_size": 563,
+        "pool_size": 23,
+        "selected_for_expert": 0,
+        "confidence_buckets": {
+          "High": 23,
+          "Medium": 0,
+          "Low": 0
+        },
+        "mean_pool_confidence": 0.9932354533154032,
+        "val_f1": 0.6275924256086565,
+        "test_f1": 0.6396508728179551
+      }
+    ]
+  },
+  "relation": {
+    "model": {
+      "accuracy": 0.7136258660508084,
+      "macro": {
+        "precision": 0.6873670524095248,
+        "recall": 0.5980946768712231,
+        "f1": 0.624845143377426
+      },
+      "weighted": {
+        "precision": 0.7199697963290537,
+        "recall": 0.7136258660508084,
+        "f1": 0.715302799585075
+      },
+      "per_class": {
+        "selection": {
+          "precision": 0.7819905213270142,
+          "recall": 0.7081545064377682,
+          "f1": 0.7432432432432432,
+          "support": 233
+        },
+        "necessity": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8009708737864077,
+          "f1": 0.8168316831683168,
+          "support": 206
+        },
+        "part-of": {
+          "precision": 0.7062146892655368,
+          "recall": 0.7716049382716049,
+          "f1": 0.7374631268436578,
+          "support": 162
+        },
+        "not-part-of": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "greater": {
+          "precision": 0.42857142857142855,
+          "recall": 0.5454545454545454,
+          "f1": 0.48,
+          "support": 11
+        },
+        "greater-equal": {
+          "precision": 0.45454545454545453,
+          "recall": 0.47619047619047616,
+          "f1": 0.46511627906976744,
+          "support": 21
+        },
+        "equal": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "support": 15
+        },
+        "less-equal": {
+          "precision": 0.46153846153846156,
+          "recall": 0.42857142857142855,
+          "f1": 0.4444444444444444,
+          "support": 14
+        },
+        "less": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "none": {
+          "precision": 0.6074766355140186,
+          "recall": 0.65,
+          "f1": 0.6280193236714976,
+          "support": 200
+        }
+      },
+      "confusion": [
+        [
+          165,
+          14,
+          18,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          34
+        ],
+        [
+          11,
+          165,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          21
+        ],
+        [
+          10,
+          5,
+          125,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          21
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          6,
+          1,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          10,
+          4,
+          1,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          9,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          4,
+          1,
+          1,
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          22,
+          14,
+          23,
+          0,
+          2,
+          5,
+          0,
+          4,
+          0,
+          130
+        ]
+      ],
+      "labels": [
+        "selection",
+        "necessity",
+        "part-of",
+        "not-part-of",
+        "greater",
+        "greater-equal",
+        "equal",
+        "less-equal",
+        "less",
+        "none"
+      ]
+    },
+    "bootstrap_macro_f1": {
+      "mean": 0.6031832227242778,
+      "ci95": [
+        0.4863252007785166,
+        0.708864566381682
+      ],
+      "rounds": 1000
+    },
+    "bootstrap_weighted_f1": {
+      "mean": 0.7148671162775326,
+      "ci95": [
+        0.6864070768388861,
+        0.7449456422813577
+      ],
+      "rounds": 1000
+    },
+    "test_confidence_buckets": {
+      "High": 488,
+      "Medium": 244,
+      "Low": 134
+    },
+    "active_learning": [
+      {
+        "round": 0,
+        "train_size": 1324,
+        "pool_size": 1620,
+        "selected_for_expert": 500,
+        "confidence_buckets": {
+          "High": 794,
+          "Medium": 503,
+          "Low": 323
+        },
+        "mean_pool_confidence": 0.7900729589992099,
+        "val_f1": 0.3743424619944021,
+        "test_f1": 0.4974303444701391
+      },
+      {
+        "round": 1,
+        "train_size": 1824,
+        "pool_size": 1120,
+        "selected_for_expert": 500,
+        "confidence_buckets": {
+          "High": 748,
+          "Medium": 268,
+          "Low": 104
+        },
+        "mean_pool_confidence": 0.8642268227679389,
+        "val_f1": 0.5158337074174053,
+        "test_f1": 0.5734309027208011
+      },
+      {
+        "round": 2,
+        "train_size": 2324,
+        "pool_size": 620,
+        "selected_for_expert": 500,
+        "confidence_buckets": {
+          "High": 556,
+          "Medium": 56,
+          "Low": 8
+        },
+        "mean_pool_confidence": 0.9415384275297964,
+        "val_f1": 0.5163624967650688,
+        "test_f1": 0.533734507453484
+      },
+      {
+        "round": 3,
+        "train_size": 2824,
+        "pool_size": 120,
+        "selected_for_expert": 0,
+        "confidence_buckets": {
+          "High": 120,
+          "Medium": 0,
+          "Low": 0
+        },
+        "mean_pool_confidence": 0.9818951348463695,
+        "val_f1": 0.5349832171391044,
+        "test_f1": 0.624845143377426
+      }
+    ]
+  },
+  "rule_validation": {
+    "total_rules_checked": 361,
+    "valid_rules": 263,
+    "rejected_rules": 98,
+    "pass_rate": 0.7285318559556787,
+    "check_pass_rates": {
+      "argument_existence": 1.0,
+      "type_compatibility": 0.8753462603878116,
+      "numerical_units": 0.8725761772853186,
+      "comparison_operands": 0.9335180055401662,
+      "contradiction_free": 1.0,
+      "source_traceability": 0.9362880886426593
+    },
+    "sample_validated": {
+      "sentence": "In a mechanical system, there shall be a clearly labelled stop switch, which shall be located in an easily accessible place.",
+      "example_id": "d9b8f957-49e3-45d0-83ca-c0419a50361a",
+      "entities": [
+        {
+          "id": "e1",
+          "text": "mechanical system",
+          "type": "object",
+          "start": 2,
+          "end": 4
+        },
+        {
+          "id": "e2",
+          "text": "clearly",
+          "type": "quality",
+          "start": 9,
+          "end": 10
+        },
+        {
+          "id": "e3",
+          "text": "labelled",
+          "type": "object",
+          "start": 10,
+          "end": 11
+        },
+        {
+          "id": "e4",
+          "text": "stop switch",
+          "type": "object",
+          "start": 11,
+          "end": 13
+        },
+        {
+          "id": "e5",
+          "text": "located in an easily accessible place",
+          "type": "quality",
+          "start": 17,
+          "end": 23
+        }
+      ],
+      "validation": {
+        "total_rules": 6,
+        "valid_rules": 6,
+        "rejected_rules": 0,
+        "pass_rate": 1.0,
+        "rules": [
+          {
+            "rule_id": "R1",
+            "predicate": "necessity",
+            "arg1": {
+              "text": "mechanical system",
+              "type": "object"
+            },
+            "arg2": {
+              "text": "stop switch",
+              "type": "object"
+            },
+            "canonical": "necessity(mechanical_system, stop switch)",
+            "confidence": 0.9413443803787231,
+            "source_sentence": "In a mechanical system, there shall be a clearly labelled stop switch, which shall be located in an easily accessible place.",
+            "source_ref": {
+              "example_id": "d9b8f957-49e3-45d0-83ca-c0419a50361a",
+              "metadata": "{'ID': '48_Finnish_Health-IndoorClimateAndVentilation'}"
+            },
+            "checks": {
+              "argument_existence": true,
+              "type_compatibility": true,
+              "numerical_units": true,
+              "comparison_operands": true,
+              "contradiction_free": true,
+              "source_traceability": true
+            },
+            "notes": [
+              "No numerical value operand requiring a unit"
+            ],
+            "valid": true,
+            "failed_checks": []
+          },
+          {
+            "rule_id": "R2",
+            "predicate": "selection",
+            "arg1": {
+              "text": "clearly",
+              "type": "quality"
+            },
+            "arg2": {
+              "text": "labelled",
+              "type": "object"
+            },
+            "canonical": "selection(clearly, labelled)",
+            "confidence": 0.7810172438621521,
+            "source_sentence": "In a mechanical system, there shall be a clearly labelled stop switch, which shall be located in an easily accessible place.",
+            "source_ref": {
+              "example_id": "d9b8f957-49e3-45d0-83ca-c0419a50361a",
+              "metadata": "{'ID': '48_Finnish_Health-IndoorClimateAndVentilation'}"
+            },
+            "checks": {
+              "argument_existence": true,
+              "type_compatibility": true,
+              "numerical_units": true,
+              "comparison_operands": true,
+              "contradiction_free": true,
+              "source_traceability": true
+            },
+            "notes": [
+              "No numerical value operand requiring a unit"
+            ],
+            "valid": true,
+            "failed_checks": []
+          },
+          {
+            "rule_id": "R3",
+            "predicate": "selection",
+            "arg1": {
+              "text": "clearly",
+              "type": "quality"
+            },
+            "arg2": {
+              "text": "stop switch",
+              "type": "object"
+            },
+            "canonical": "selection(clearly, stop switch)",
+            "confidence": 0.9849350452423096,
+            "source_sentence": "In a mechanical system, there shall be a clearly labelled stop switch, which shall be located in an easily accessible place.",
+            "source_ref": {
+              "example_id": "d9b8f957-49e3-45d0-83ca-c0419a50361a",
+              "metadata": "{'ID': '48_Finnish_Health-IndoorClimateAndVentilation'}"
+            },
+            "checks": {
+              "argument_existence": true,
+              "type_compatibility": true,
+              "numerical_units": true,
+              "comparison_operands": true,
+              "contradiction_free": true,
+              "source_traceability": true
+            },
+            "notes": [
+              "No numerical value operand requiring a unit"
+            ],
+            "valid": true,
+            "failed_checks": []
+          },
+          {
+            "rule_id": "R4",
+            "predicate": "selection",
+            "arg1": {
+              "text": "labelled",
+              "type": "object"
+            },
+            "arg2": {
+              "text": "stop switch",
+              "type": "object"
+            },
+            "canonical": "selection(labelled, stop switch)",
+            "confidence": 0.9925574064254761,
+            "source_sentence": "In a mechanical system, there shall be a clearly labelled stop switch, which shall be located in an easily accessible place.",
+            "source_ref": {
+              "example_id": "d9b8f957-49e3-45d0-83ca-c0419a50361a",
+              "metadata": "{'ID': '48_Finnish_Health-IndoorClimateAndVentilation'}"
+            },
+            "checks": {
+              "argument_existence": true,
+              "type_compatibility": true,
+              "numerical_units": true,
+              "comparison_operands": true,
+              "contradiction_free": true,
+              "source_traceability": true
+            },
+            "notes": [
+              "No numerical value operand requiring a unit"
+            ],
+            "valid": true,
+            "failed_checks": []
+          },
+          {
+            "rule_id": "R5",
+            "predicate": "selection",
+            "arg1": {
+              "text": "labelled",
+              "type": "object"
+            },
+            "arg2": {
+              "text": "located in an easily accessible place",
+              "type": "quality"
+            },
+            "canonical": "selection(labelled, located in an easily accessible place)",
+            "confidence": 0.714633584022522,
+            "source_sentence": "In a mechanical system, there shall be a clearly labelled stop switch, which shall be located in an easily accessible place.",
+            "source_ref": {
+              "example_id": "d9b8f957-49e3-45d0-83ca-c0419a50361a",
+              "metadata": "{'ID': '48_Finnish_Health-IndoorClimateAndVentilation'}"
+            },
+            "checks": {
+              "argument_existence": true,
+              "type_compatibility": true,
+              "numerical_units": true,
+              "comparison_operands": true,
+              "contradiction_free": true,
+              "source_traceability": true
+            },
+            "notes": [
+              "No numerical value operand requiring a unit"
+            ],
+            "valid": true,
+            "failed_checks": []
+          },
+          {
+            "rule_id": "R6",
+            "predicate": "selection",
+            "arg1": {
+              "text": "stop switch",
+              "type": "object"
+            },
+            "arg2": {
+              "text": "located in an easily accessible place",
+              "type": "quality"
+            },
+            "canonical": "selection(stop_switch, located in an easily accessible place)",
+            "confidence": 0.754189133644104,
+            "source_sentence": "In a mechanical system, there shall be a clearly labelled stop switch, which shall be located in an easily accessible place.",
+            "source_ref": {
+              "example_id": "d9b8f957-49e3-45d0-83ca-c0419a50361a",
+              "metadata": "{'ID': '48_Finnish_Health-IndoorClimateAndVentilation'}"
+            },
+            "checks": {
+              "argument_existence": true,
+              "type_compatibility": true,
+              "numerical_units": true,
+              "comparison_operands": true,
+              "contradiction_free": true,
+              "source_traceability": true
+            },
+            "notes": [
+              "No numerical value operand requiring a unit"
+            ],
+            "valid": true,
+            "failed_checks": []
+          }
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "previous": {
+      "ner_micro_f1": 0.339066,
+      "ner_macro_f1": 0.417297,
+      "ner_token_acc": 0.620665,
+      "re_accuracy": 0.561201,
+      "re_macro_f1": 0.432422,
+      "re_weighted_f1": 0.566414
+    },
+    "new": {
+      "ner_micro_f1": 0.6396508728179551,
+      "ner_macro_f1": 0.6647128495586646,
+      "ner_token_acc": 0.828280378365268,
+      "re_accuracy": 0.7136258660508084,
+      "re_macro_f1": 0.624845143377426,
+      "re_weighted_f1": 0.715302799585075
+    },
+    "ner_paired_vs_prev": {
+      "delta_mean": 0.2998962514646072,
+      "ci95": [
+        0.26072203973394054,
+        0.33755879710288567
+      ],
+      "p_one_sided": 0.0,
+      "rounds": 1000
+    },
+    "ner_mcnemar_vs_prev": {
+      "new_right_old_wrong": 1090,
+      "new_wrong_old_right": 234,
+      "statistic": 552.1336858006042,
+      "p": 4.3234295492386264e-122,
+      "new_accuracy": 0.828280378365268,
+      "old_accuracy": 0.6206645646373999
+    },
+    "re_paired_macro_vs_prev": {
+      "average": "macro",
+      "delta_mean": 0.1831491051774748,
+      "ci95": [
+        0.10515379376189879,
+        0.2685728256385052
+      ],
+      "p_one_sided": 0.0,
+      "rounds": 1000
+    },
+    "re_paired_weighted_vs_prev": {
+      "average": "weighted",
+      "delta_mean": 0.1479596252584563,
+      "ci95": [
+        0.1120281409466109,
+        0.1809933744225555
+      ],
+      "p_one_sided": 0.0,
+      "rounds": 1000
+    },
+    "re_mcnemar_vs_prev": {
+      "new_right_old_wrong": 191,
+      "new_wrong_old_right": 59,
+      "statistic": 68.644,
+      "p": 1.1794300324241891e-16,
+      "new_accuracy": 0.7136258660508084,
+      "old_accuracy": 0.5612009237875288
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "NER Span Micro-F1: BERT+BiLSTM+CRF (PAL-TF) vs Previous Logistic Regression",
+      "null": "New BERT+BiLSTM+CRF exact-span micro-F1 <= Previous Logistic Regression micro-F1.",
+      "test": "Paired Sentence Bootstrap (1,000 resamples, one-sided)",
+      "delta": 0.2998962514646072,
+      "ci95": [
+        0.26072203973394054,
+        0.33755879710288567
+      ],
+      "p": 0.0,
+      "reject": true
+    },
+    {
+      "id": "H2",
+      "name": "NER Token Accuracy: BERT+BiLSTM+CRF (PAL-TF) vs Previous Logistic Regression",
+      "null": "Token-level accuracy of BERT+BiLSTM+CRF equals Previous Logistic Regression.",
+      "test": "McNemar Test (continuity corrected, two-sided)",
+      "delta": 0.20761581372786808,
+      "statistic": 552.1336858006042,
+      "p": 4.3234295492386264e-122,
+      "reject": true
+    },
+    {
+      "id": "H3",
+      "name": "Relation Macro-F1: BERT Entity-Marker+Focal (PAL-TF) vs Previous TF-IDF+LR",
+      "null": "New BERT-RE macro-F1 <= Previous TF-IDF+LR macro-F1.",
+      "test": "Paired Bootstrap (1,000 resamples, one-sided)",
+      "delta": 0.1831491051774748,
+      "ci95": [
+        0.10515379376189879,
+        0.2685728256385052
+      ],
+      "p": 0.0,
+      "reject": true
+    },
+    {
+      "id": "H4",
+      "name": "Relation Weighted-F1: BERT Entity-Marker+Focal (PAL-TF) vs Previous TF-IDF+LR",
+      "null": "New BERT-RE weighted-F1 <= Previous TF-IDF+LR weighted-F1.",
+      "test": "Paired Bootstrap (1,000 resamples, one-sided)",
+      "delta": 0.1479596252584563,
+      "ci95": [
+        0.1120281409466109,
+        0.1809933744225555
+      ],
+      "p": 0.0,
+      "reject": true
+    },
+    {
+      "id": "H5",
+      "name": "Relation Accuracy: BERT Entity-Marker+Focal (PAL-TF) vs Previous TF-IDF+LR",
+      "null": "Relation accuracy of BERT-RE equals Previous TF-IDF+LR accuracy.",
+      "test": "McNemar Test (continuity corrected, two-sided)",
+      "delta": 0.15242494226327952,
+      "statistic": 68.644,
+      "p": 1.1794300324241891e-16,
+      "reject": true
+    }
+  ]
+}

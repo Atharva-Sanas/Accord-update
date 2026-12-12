@@ -1,0 +1,1475 @@
+{
+  "paper": {
+    "doi": "10.1038/s41597-024-04320-x",
+    "dataset": "https://github.com/Accord-Project/CODE-ACCORD/"
+  },
+  "validation": {
+    "sentences": 862,
+    "entities": 4297,
+    "relations": 4329,
+    "none_relations": 1000,
+    "matches_paper": true,
+    "entity_counts": {
+      "object": 1737,
+      "quality": 1717,
+      "value": 298,
+      "property": 545
+    },
+    "relation_counts": {
+      "necessity": 1028,
+      "greater-equal": 107,
+      "part-of": 812,
+      "none": 1000,
+      "selection": 1162,
+      "less-equal": 70,
+      "less": 9,
+      "greater": 55,
+      "equal": 74,
+      "not-part-of": 12
+    },
+    "train_sentences": 689,
+    "test_sentences": 173,
+    "train_relations": 3463,
+    "test_relations": 866
+  },
+  "filter": {
+    "counts": {
+      "any listed keyword": 816,
+      "quantitative": 159,
+      "deontic": 297,
+      "no listed keyword": 46,
+      "subjective": 451,
+      "automatic self-contained check": 860
+    },
+    "self_contained_on_gold": 860,
+    "gold_sentences": 862
+  },
+  "splits": {
+    "entity_train": {
+      "object": 1420,
+      "quality": 1401,
+      "property": 447,
+      "value": 250
+    },
+    "entity_test": {
+      "quality": 317,
+      "object": 317,
+      "property": 98,
+      "value": 48
+    },
+    "relation_train": {
+      "selection": 929,
+      "necessity": 822,
+      "none": 800,
+      "greater": 44,
+      "part-of": 650,
+      "equal": 59,
+      "greater-equal": 86,
+      "less-equal": 56,
+      "not-part-of": 10,
+      "less": 7
+    },
+    "relation_test": {
+      "none": 200,
+      "greater-equal": 21,
+      "selection": 233,
+      "necessity": 206,
+      "equal": 15,
+      "part-of": 162,
+      "less-equal": 14,
+      "greater": 11,
+      "not-part-of": 2,
+      "less": 2
+    },
+    "tests": {
+      "entities": {
+        "statistic": 0.964325,
+        "p": 0.809883,
+        "dof": 3,
+        "categories": [
+          "object",
+          "property",
+          "quality",
+          "value"
+        ],
+        "min_expected": 54.080968,
+        "assumption_ok": true
+      },
+      "relations": {
+        "statistic": 0.127896,
+        "p": 1.0,
+        "dof": 9,
+        "categories": [
+          "equal",
+          "greater",
+          "greater-equal",
+          "less",
+          "less-equal",
+          "necessity",
+          "none",
+          "not-part-of",
+          "part-of",
+          "selection"
+        ],
+        "min_expected": 1.800416,
+        "assumption_ok": false
+      },
+      "relations_major_classes": {
+        "statistic": 0.003576,
+        "p": 0.999943,
+        "dof": 3,
+        "categories": [
+          "necessity",
+          "none",
+          "part-of",
+          "selection"
+        ],
+        "min_expected": 162.521739,
+        "assumption_ok": true
+      }
+    }
+  },
+  "ner": {
+    "model": {
+      "per_type": {
+        "object": {
+          "precision": 0.382406,
+          "recall": 0.671924,
+          "f1": 0.487414,
+          "support": 317
+        },
+        "property": {
+          "precision": 0.260504,
+          "recall": 0.632653,
+          "f1": 0.369048,
+          "support": 98
+        },
+        "quality": {
+          "precision": 0.123883,
+          "recall": 0.305994,
+          "f1": 0.176364,
+          "support": 317
+        },
+        "value": {
+          "precision": 0.5,
+          "recall": 0.875,
+          "f1": 0.636364,
+          "support": 48
+        }
+      },
+      "micro": {
+        "precision": 0.249097,
+        "recall": 0.530769,
+        "f1": 0.339066,
+        "support": 780
+      },
+      "macro": {
+        "precision": 0.316698,
+        "recall": 0.621393,
+        "f1": 0.417297
+      }
+    },
+    "gazetteer": {
+      "per_type": {
+        "object": {
+          "precision": 0.330383,
+          "recall": 0.353312,
+          "f1": 0.341463,
+          "support": 317
+        },
+        "property": {
+          "precision": 0.291262,
+          "recall": 0.306122,
+          "f1": 0.298507,
+          "support": 98
+        },
+        "quality": {
+          "precision": 0.065171,
+          "recall": 0.192429,
+          "f1": 0.097366,
+          "support": 317
+        },
+        "value": {
+          "precision": 0.638889,
+          "recall": 0.479167,
+          "f1": 0.547619,
+          "support": 48
+        }
+      },
+      "micro": {
+        "precision": 0.15983,
+        "recall": 0.289744,
+        "f1": 0.206016,
+        "support": 780
+      },
+      "macro": {
+        "precision": 0.331426,
+        "recall": 0.332758,
+        "f1": 0.321239
+      }
+    },
+    "token_mcnemar_vs_gazetteer": {
+      "model_right_baseline_wrong": 814,
+      "model_wrong_baseline_right": 350,
+      "statistic": 184.165808,
+      "p": 0.0,
+      "model_accuracy": 0.620665,
+      "baseline_accuracy": 0.508125
+    },
+    "bootstrap": {
+      "micro_f1": {
+        "mean": 0.339685,
+        "ci95": [
+          0.308878,
+          0.371873
+        ],
+        "rounds": 1000
+      },
+      "macro_f1": {
+        "mean": 0.417848,
+        "ci95": [
+          0.374683,
+          0.460376
+        ],
+        "rounds": 1000
+      }
+    },
+    "paired_bootstrap_vs_gazetteer": {
+      "metric": "micro_f1",
+      "delta_mean": 0.132937,
+      "ci95": [
+        0.105883,
+        0.160152
+      ],
+      "p_one_sided": 0.0,
+      "rounds": 1000
+    },
+    "type_accuracy": 0.718409
+  },
+  "relation": {
+    "model": {
+      "accuracy": 0.561201,
+      "macro": {
+        "precision": 0.393422,
+        "recall": 0.559296,
+        "f1": 0.432422
+      },
+      "weighted": {
+        "precision": 0.596724,
+        "recall": 0.561201,
+        "f1": 0.566414
+      },
+      "per_class": {
+        "selection": {
+          "precision": 0.684466,
+          "recall": 0.60515,
+          "f1": 0.642369,
+          "support": 233
+        },
+        "necessity": {
+          "precision": 0.720379,
+          "recall": 0.737864,
+          "f1": 0.729017,
+          "support": 206
+        },
+        "part-of": {
+          "precision": 0.576687,
+          "recall": 0.580247,
+          "f1": 0.578462,
+          "support": 162
+        },
+        "not-part-of": {
+          "precision": 0.166667,
+          "recall": 0.5,
+          "f1": 0.25,
+          "support": 2
+        },
+        "greater": {
+          "precision": 0.304348,
+          "recall": 0.636364,
+          "f1": 0.411765,
+          "support": 11
+        },
+        "greater-equal": {
+          "precision": 0.262295,
+          "recall": 0.761905,
+          "f1": 0.390244,
+          "support": 21
+        },
+        "equal": {
+          "precision": 0.2,
+          "recall": 0.4,
+          "f1": 0.266667,
+          "support": 15
+        },
+        "less-equal": {
+          "precision": 0.186047,
+          "recall": 0.571429,
+          "f1": 0.280702,
+          "support": 14
+        },
+        "less": {
+          "precision": 0.333333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "support": 2
+        },
+        "none": {
+          "precision": 0.5,
+          "recall": 0.3,
+          "f1": 0.375,
+          "support": 200
+        }
+      },
+      "confusion": [
+        [
+          141,
+          22,
+          20,
+          1,
+          3,
+          8,
+          8,
+          8,
+          0,
+          22
+        ],
+        [
+          15,
+          152,
+          11,
+          0,
+          2,
+          4,
+          0,
+          3,
+          0,
+          19
+        ],
+        [
+          18,
+          3,
+          94,
+          1,
+          1,
+          13,
+          7,
+          9,
+          0,
+          16
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          7,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          16,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          2,
+          0,
+          0,
+          1,
+          6,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          8,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          28,
+          31,
+          33,
+          3,
+          5,
+          19,
+          6,
+          13,
+          2,
+          60
+        ]
+      ],
+      "labels": [
+        "selection",
+        "necessity",
+        "part-of",
+        "not-part-of",
+        "greater",
+        "greater-equal",
+        "equal",
+        "less-equal",
+        "less",
+        "none"
+      ]
+    },
+    "majority_class": "selection",
+    "majority": {
+      "accuracy": 0.269053,
+      "macro": {
+        "precision": 0.026905,
+        "recall": 0.1,
+        "f1": 0.042402
+      },
+      "weighted": {
+        "precision": 0.07239,
+        "recall": 0.269053,
+        "f1": 0.114084
+      },
+      "per_class": {
+        "selection": {
+          "precision": 0.269053,
+          "recall": 1.0,
+          "f1": 0.424022,
+          "support": 233
+        },
+        "necessity": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 206
+        },
+        "part-of": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 162
+        },
+        "not-part-of": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "greater": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "greater-equal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        },
+        "equal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15
+        },
+        "less-equal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 14
+        },
+        "less": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "none": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 200
+        }
+      },
+      "confusion": [
+        [
+          233,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          206,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          162,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          200,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "selection",
+        "necessity",
+        "part-of",
+        "not-part-of",
+        "greater",
+        "greater-equal",
+        "equal",
+        "less-equal",
+        "less",
+        "none"
+      ]
+    },
+    "keyword": {
+      "accuracy": 0.347575,
+      "macro": {
+        "precision": 0.227065,
+        "recall": 0.323652,
+        "f1": 0.254628
+      },
+      "weighted": {
+        "precision": 0.333015,
+        "recall": 0.347575,
+        "f1": 0.332064
+      },
+      "per_class": {
+        "selection": {
+          "precision": 0.214876,
+          "recall": 0.111588,
+          "f1": 0.146893,
+          "support": 233
+        },
+        "necessity": {
+          "precision": 0.691304,
+          "recall": 0.771845,
+          "f1": 0.729358,
+          "support": 206
+        },
+        "part-of": {
+          "precision": 0.208333,
+          "recall": 0.246914,
+          "f1": 0.225989,
+          "support": 162
+        },
+        "not-part-of": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "greater": {
+          "precision": 0.181818,
+          "recall": 0.545455,
+          "f1": 0.272727,
+          "support": 11
+        },
+        "greater-equal": {
+          "precision": 0.157895,
+          "recall": 0.428571,
+          "f1": 0.230769,
+          "support": 21
+        },
+        "equal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15
+        },
+        "less-equal": {
+          "precision": 0.217391,
+          "recall": 0.357143,
+          "f1": 0.27027,
+          "support": 14
+        },
+        "less": {
+          "precision": 0.333333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "support": 2
+        },
+        "none": {
+          "precision": 0.2657,
+          "recall": 0.275,
+          "f1": 0.27027,
+          "support": 200
+        }
+      },
+      "confusion": [
+        [
+          26,
+          6,
+          119,
+          0,
+          5,
+          4,
+          0,
+          2,
+          0,
+          71
+        ],
+        [
+          9,
+          159,
+          4,
+          0,
+          6,
+          6,
+          0,
+          2,
+          1,
+          19
+        ],
+        [
+          45,
+          8,
+          40,
+          0,
+          3,
+          8,
+          0,
+          5,
+          0,
+          53
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          6,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          8,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          6,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          5,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          36,
+          51,
+          9,
+          0,
+          10,
+          30,
+          0,
+          8,
+          1,
+          55
+        ]
+      ],
+      "labels": [
+        "selection",
+        "necessity",
+        "part-of",
+        "not-part-of",
+        "greater",
+        "greater-equal",
+        "equal",
+        "less-equal",
+        "less",
+        "none"
+      ]
+    },
+    "bootstrap_macro_f1": {
+      "mean": 0.421065,
+      "ci95": [
+        0.350701,
+        0.503175
+      ],
+      "rounds": 1000
+    },
+    "paired_vs_majority": {
+      "average": "macro",
+      "delta_mean": 0.377217,
+      "ci95": [
+        0.297051,
+        0.462929
+      ],
+      "p_one_sided": 0.0,
+      "rounds": 1000
+    },
+    "paired_vs_keyword": {
+      "average": "macro",
+      "delta_mean": 0.170791,
+      "ci95": [
+        0.104475,
+        0.237268
+      ],
+      "p_one_sided": 0.0,
+      "rounds": 1000
+    },
+    "mcnemar_vs_majority": {
+      "model_right_baseline_wrong": 345,
+      "model_wrong_baseline_right": 92,
+      "statistic": 145.318078,
+      "p": 0.0,
+      "model_accuracy": 0.561201,
+      "baseline_accuracy": 0.269053
+    }
+  },
+  "export_agreement": {
+    "ner_sentences": 1.0,
+    "relation_rows": 1.0
+  },
+  "tokenizer_check": {
+    "status": "available",
+    "sentences": 862,
+    "exact_matches": 857,
+    "rate": 0.994199535962877
+  },
+  "held_out_example": {
+    "example_id": "f02161e2-1942-4ddf-9627-e3343df63909",
+    "sentence": "System controls should be wired so that when there is no demand for space heating, the heating appliance and pump are switched off.",
+    "gold_spans": [
+      {
+        "text": "System controls",
+        "type": "object"
+      },
+      {
+        "text": "wired",
+        "type": "quality"
+      },
+      {
+        "text": "when there is no demand for space heating , the heating appliance and pump are switched off",
+        "type": "quality"
+      }
+    ],
+    "predicted_spans": [
+      {
+        "text": "System controls",
+        "type": "object"
+      },
+      {
+        "text": "wired",
+        "type": "quality"
+      },
+      {
+        "text": "no demand for",
+        "type": "quality"
+      },
+      {
+        "text": "space heating",
+        "type": "object"
+      },
+      {
+        "text": "heating appliance",
+        "type": "object"
+      },
+      {
+        "text": "and",
+        "type": "quality"
+      },
+      {
+        "text": "pump",
+        "type": "object"
+      },
+      {
+        "text": "switched off",
+        "type": "quality"
+      }
+    ],
+    "rule": {
+      "sentence": "System controls should be wired so that when there is no demand for space heating, the heating appliance and pump are switched off.",
+      "metadata": {
+        "example_id": "f02161e2-1942-4ddf-9627-e3343df63909",
+        "source": "{'ID': '214_UK_DocM_V2_AccessAndUseOfBuildings'}"
+      },
+      "entities": [
+        {
+          "id": "e1",
+          "text": "System controls",
+          "type": "object",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "id": "e2",
+          "text": "wired",
+          "type": "quality",
+          "start": 4,
+          "end": 5
+        },
+        {
+          "id": "e3",
+          "text": "no demand for",
+          "type": "quality",
+          "start": 10,
+          "end": 13
+        },
+        {
+          "id": "e4",
+          "text": "space heating",
+          "type": "object",
+          "start": 13,
+          "end": 15
+        },
+        {
+          "id": "e5",
+          "text": "heating appliance",
+          "type": "object",
+          "start": 17,
+          "end": 19
+        },
+        {
+          "id": "e6",
+          "text": "and",
+          "type": "quality",
+          "start": 19,
+          "end": 20
+        },
+        {
+          "id": "e7",
+          "text": "pump",
+          "type": "object",
+          "start": 20,
+          "end": 21
+        },
+        {
+          "id": "e8",
+          "text": "switched off",
+          "type": "quality",
+          "start": 22,
+          "end": 24
+        }
+      ],
+      "relations": [
+        {
+          "type": "necessity",
+          "source": "e1",
+          "target": "e2",
+          "source_text": "System controls",
+          "target_text": "wired",
+          "score": 0.793703
+        },
+        {
+          "type": "selection",
+          "source": "e1",
+          "target": "e3",
+          "source_text": "System controls",
+          "target_text": "no demand for",
+          "score": 0.356657
+        },
+        {
+          "type": "selection",
+          "source": "e1",
+          "target": "e4",
+          "source_text": "System controls",
+          "target_text": "space heating",
+          "score": 0.34086
+        },
+        {
+          "type": "selection",
+          "source": "e1",
+          "target": "e5",
+          "source_text": "System controls",
+          "target_text": "heating appliance",
+          "score": 0.260675
+        },
+        {
+          "type": "necessity",
+          "source": "e1",
+          "target": "e6",
+          "source_text": "System controls",
+          "target_text": "and",
+          "score": 0.344775
+        },
+        {
+          "type": "selection",
+          "source": "e1",
+          "target": "e7",
+          "source_text": "System controls",
+          "target_text": "pump",
+          "score": 0.279895
+        },
+        {
+          "type": "selection",
+          "source": "e1",
+          "target": "e8",
+          "source_text": "System controls",
+          "target_text": "switched off",
+          "score": 0.341944
+        },
+        {
+          "type": "selection",
+          "source": "e2",
+          "target": "e3",
+          "source_text": "wired",
+          "target_text": "no demand for",
+          "score": 0.545214
+        },
+        {
+          "type": "selection",
+          "source": "e2",
+          "target": "e4",
+          "source_text": "wired",
+          "target_text": "space heating",
+          "score": 0.478405
+        },
+        {
+          "type": "selection",
+          "source": "e2",
+          "target": "e5",
+          "source_text": "wired",
+          "target_text": "heating appliance",
+          "score": 0.372404
+        },
+        {
+          "type": "selection",
+          "source": "e2",
+          "target": "e6",
+          "source_text": "wired",
+          "target_text": "and",
+          "score": 0.426604
+        },
+        {
+          "type": "selection",
+          "source": "e2",
+          "target": "e7",
+          "source_text": "wired",
+          "target_text": "pump",
+          "score": 0.378646
+        },
+        {
+          "type": "selection",
+          "source": "e2",
+          "target": "e8",
+          "source_text": "wired",
+          "target_text": "switched off",
+          "score": 0.453652
+        },
+        {
+          "type": "selection",
+          "source": "e3",
+          "target": "e4",
+          "source_text": "no demand for",
+          "target_text": "space heating",
+          "score": 0.500358
+        },
+        {
+          "type": "selection",
+          "source": "e4",
+          "target": "e8",
+          "source_text": "space heating",
+          "target_text": "switched off",
+          "score": 0.31752
+        },
+        {
+          "type": "selection",
+          "source": "e5",
+          "target": "e6",
+          "source_text": "heating appliance",
+          "target_text": "and",
+          "score": 0.443248
+        },
+        {
+          "type": "selection",
+          "source": "e5",
+          "target": "e8",
+          "source_text": "heating appliance",
+          "target_text": "switched off",
+          "score": 0.276185
+        },
+        {
+          "type": "selection",
+          "source": "e6",
+          "target": "e8",
+          "source_text": "and",
+          "target_text": "switched off",
+          "score": 0.261485
+        },
+        {
+          "type": "selection",
+          "source": "e7",
+          "target": "e8",
+          "source_text": "pump",
+          "target_text": "switched off",
+          "score": 0.302875
+        }
+      ],
+      "logical_form": [
+        {
+          "predicate": "necessity",
+          "arg1": {
+            "text": "System controls",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "wired",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "System controls",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "no demand for",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "System controls",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "space heating",
+            "type": "object"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "System controls",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "heating appliance",
+            "type": "object"
+          }
+        },
+        {
+          "predicate": "necessity",
+          "arg1": {
+            "text": "System controls",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "and",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "System controls",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "pump",
+            "type": "object"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "System controls",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "switched off",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "wired",
+            "type": "quality"
+          },
+          "arg2": {
+            "text": "no demand for",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "wired",
+            "type": "quality"
+          },
+          "arg2": {
+            "text": "space heating",
+            "type": "object"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "wired",
+            "type": "quality"
+          },
+          "arg2": {
+            "text": "heating appliance",
+            "type": "object"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "wired",
+            "type": "quality"
+          },
+          "arg2": {
+            "text": "and",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "wired",
+            "type": "quality"
+          },
+          "arg2": {
+            "text": "pump",
+            "type": "object"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "wired",
+            "type": "quality"
+          },
+          "arg2": {
+            "text": "switched off",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "no demand for",
+            "type": "quality"
+          },
+          "arg2": {
+            "text": "space heating",
+            "type": "object"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "space heating",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "switched off",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "heating appliance",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "and",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "heating appliance",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "switched off",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "and",
+            "type": "quality"
+          },
+          "arg2": {
+            "text": "switched off",
+            "type": "quality"
+          }
+        },
+        {
+          "predicate": "selection",
+          "arg1": {
+            "text": "pump",
+            "type": "object"
+          },
+          "arg2": {
+            "text": "switched off",
+            "type": "quality"
+          }
+        }
+      ]
+    },
+    "gold_relations": []
+  },
+  "hypotheses": [
+    {
+      "name": "H1 entity-split homogeneity",
+      "null": "Train and test entity-category counts follow the same distribution.",
+      "p": 0.809883,
+      "alpha": 0.05,
+      "reject": false,
+      "note": "Chi-square test of homogeneity. The paper's claim is supported when this null is not rejected."
+    },
+    {
+      "name": "H2 relation-split homogeneity",
+      "null": "Train and test relation-category counts follow the same distribution.",
+      "p": 1.0,
+      "alpha": 0.05,
+      "reject": false,
+      "note": "Chi-square on all ten relations. Rare classes can make expected counts small; see the major-class check."
+    },
+    {
+      "name": "H2b major relation classes",
+      "null": "Train and test counts for selection, necessity, none, and part-of follow the same distribution.",
+      "p": 0.999943,
+      "alpha": 0.05,
+      "reject": false,
+      "note": "Pre-specified because less, greater, and not-part-of have very small support."
+    },
+    {
+      "name": "H3 entity tagger versus gazetteer",
+      "null": "The tagger's micro-F1 is no higher than the gazetteer baseline.",
+      "p": 0.0,
+      "alpha": 0.05,
+      "reject": true,
+      "note": "Paired sentence bootstrap on the official entity test split."
+    },
+    {
+      "name": "H4 relation classifier versus majority class",
+      "null": "The classifier's macro-F1 is no higher than the majority-class baseline.",
+      "p": 0.0,
+      "alpha": 0.05,
+      "reject": true,
+      "note": "Paired bootstrap on the official relation test split."
+    },
+    {
+      "name": "H5 relation classifier versus keyword baseline",
+      "null": "The classifier's macro-F1 is no higher than the keyword baseline.",
+      "p": 0.0,
+      "alpha": 0.05,
+      "reject": true,
+      "note": "Paired bootstrap. The keyword rules were fixed before the test run."
+    },
+    {
+      "name": "H6 token accuracy versus gazetteer",
+      "null": "Token accuracy of the tagger equals token accuracy of the gazetteer.",
+      "p": 0.0,
+      "alpha": 0.05,
+      "reject": true,
+      "note": "McNemar test with continuity correction. This is a two-sided accuracy comparison, separate from span F1."
+    },
+    {
+      "name": "H7 relation accuracy versus majority class",
+      "null": "Relation accuracy equals the majority-class accuracy.",
+      "p": 0.0,
+      "alpha": 0.05,
+      "reject": true,
+      "note": "McNemar test with continuity correction."
+    }
+  ],
+  "alpha": 0.05
+}

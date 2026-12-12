@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeBuild New — PAL-TF Compliance Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div>
+        <span class="pill">PAL-TF v2.0 • BERT + BiLSTM + CRF • Focal Loss • Hybrid Validation</span>
+        <h1>SafeBuild New</h1>
+        <p>Transformer-powered regulatory rule extraction, confidence-aware active learning, and 6-check symbolic rule validation on CODE-ACCORD.</p>
+      </div>
+      <nav>
+        <a href="#analyzer">PAL-TF Analyzer</a>
+        <a href="#comparison">Benchmark Comparison</a>
+        <a href="#active-learning">Active Learning</a>
+        <a href="#hypotheses">Hypothesis Tests</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="analyzer">
+      <h2>Live PAL-TF Regulatory Analyzer</h2>
+      <p class="lede">Enter any building regulation sentence. SafeBuild New runs BERT+BiLSTM+CRF entity recognition, BERT Entity-Marker relation classification, confidence-aware active-learning triage (T_high = 0.85, T_low = 0.60), and 6-check Hybrid Rule Validation.</p>
+      <div class="layout">
+        <form class="card" id="analyze-form">
+          <label for="text">Regulatory Sentence(s)</label>
+          <textarea id="text">Corridor width shall not be less than 1.5 metres.</textarea>
+
+          <div class="row2">
+            <div>
+              <label for="jurisdiction">Jurisdiction</label>
+              <select id="jurisdiction">
+                <option selected>England</option>
+                <option>Finland</option>
+              </select>
+            </div>
+            <div>
+              <label for="document">Document / Decree</label>
+              <input id="document" value="Approved Document M">
+            </div>
+          </div>
+
+          <div class="row2">
+            <div>
+              <label for="t-high">High Confidence Threshold (T_high)</label>
+              <input id="t-high" type="number" step="0.01" min="0.5" max="0.99" value="0.85">
+            </div>
+            <div>
+              <label for="t-low">Low Confidence Threshold (T_low)</label>
+              <input id="t-low" type="number" step="0.01" min="0.1" max="0.84" value="0.60">
+            </div>
+          </div>
+
+          <label class="checkline"><input id="show-none" type="checkbox"> Include pairs classified as <code>none</code></label>
+
+          <button class="primary" id="run-btn" type="submit">Run PAL-TF Pipeline</button>
+          <div class="presets" id="presets"></div>
+          <p class="status" id="status">Ready (PyTorch BERT+BiLSTM+CRF &amp; BERT-RE loaded on backend).</p>
+        </form>
+
+        <div class="card" id="output">
+          <p class="status">Analysis output, confidence triage, and validated rules appear here.</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="ent object">object</span>
+        <span class="ent property">property</span>
+        <span class="ent quality">quality</span>
+        <span class="ent value">value</span>
+        <span class="tier High">High (&ge;85%)</span>
+        <span class="tier Medium">Medium (60–84%)</span>
+        <span class="tier Low">Low (&lt;60%)</span>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <h2>Benchmark Comparison: Previous SafeBuild vs SafeBuild New (PAL-TF)</h2>
+      <p class="lede">Evaluated on the exact same untouched CODE-ACCORD official test splits (173 entity sentences, 866 relation pairs).</p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="fig-grid" id="comparison-figs"></div>
+    </section>
+
+    <section id="active-learning">
+      <h2>PAL-TF Confidence-Aware Active Learning &amp; Hybrid Rule Validation</h2>
+      <div class="fig-grid" id="al-figs"></div>
+    </section>
+
+    <section id="hypotheses">
+      <h2>Statistical Hypothesis Testing (SafeBuild New vs Previous)</h2>
+      <div class="card" id="hyp-table"></div>
+    </section>
+  </main>
+
+  <footer>
+    SafeBuild New (PAL-TF) • Based on CODE-ACCORD (Hettiarachchi et al., Scientific Data, 2025, DOI 10.1038/s41597-024-04320-x)
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
